@@ -1,0 +1,189 @@
+2025-12-06 23:40:42,056 [INFO] Scheduler configured: weekly on Tuesday at 09:00
+2025-12-06 23:41:22,078 [INFO] Scheduler stopped by user.
+2025-12-06 23:41:23,712 [INFO] Scheduler configured: weekly on SATURDAY at 11:45
+2025-12-06 23:41:23,714 [ERROR] Invalid SEND_DAY: SATURDAY. Defaulting to Monday.
+2025-12-06 23:42:02,088 [INFO] Scheduler stopped by user.
+2025-12-06 23:42:04,203 [INFO] Scheduler configured: weekly on SATURDAY at 11:45
+2025-12-06 23:43:12,146 [INFO] Scheduler stopped by user.
+2025-12-06 23:43:13,426 [INFO] Scheduler configured: weekly on SATURDAY at 23:45
+2025-12-06 23:45:13,438 [ERROR] Error in job_send_report: module 'datetime' has no attribute 'now'
+Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 183, in job_send_report
+    subject = f"Weekly Status & Presentation - {datetime.now().strftime('%Y-%m-%d')}"
+                                                ^^^^^^^^^^^^
+AttributeError: module 'datetime' has no attribute 'now'
+2025-12-06 23:46:24,120 [INFO] Scheduler stopped by user.
+2025-12-06 23:46:26,015 [INFO] Scheduler configured: weekly on SATURDAY at 23:45
+2025-12-06 23:46:41,192 [INFO] Scheduler stopped by user.
+2025-12-06 23:46:45,181 [INFO] Scheduler configured: weekly on SATURDAY at 23:50
+2025-12-06 23:52:20,518 [ERROR] Error in job_send_report: compose_email() missing 1 required positional argument: 'body_html'
+Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 194, in job_send_report
+    msg = compose_email(subject, body_text, body_html, attachment_paths)
+TypeError: compose_email() missing 1 required positional argument: 'body_html'
+2025-12-07 00:03:14,115 [INFO] Scheduler stopped by user.
+2025-12-07 00:03:15,336 [INFO] Scheduler configured: weekly on SUNDAY at 00:06
+2025-12-07 00:03:15,336 [ERROR] Invalid SEND_DAY: SUNDAY. Defaulting to Monday.
+2025-12-07 00:03:43,569 [INFO] Scheduler stopped by user.
+2025-12-07 00:03:45,259 [INFO] Scheduler configured: weekly on SUNDAY at 00:06
+2025-12-07 00:06:15,292 [ERROR] Error in job_send_report: 'NoneType' object is not iterable
+Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 194, in job_send_report
+    msg = compose_email(subject,attachments,body_text,body_html)
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 122, in compose_email
+    for path in attachments:
+                ^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+2025-12-07 00:07:27,095 [INFO] Scheduler stopped by user.
+2025-12-07 00:07:28,376 [INFO] Scheduler configured: weekly on SUNDAY at 00:015
+2025-12-07 00:07:38,822 [INFO] Scheduler configured: weekly on SUNDAY at 00:15
+2025-12-07 00:23:03,989 [INFO] Attached: C:\Users\anand\OneDrive\Documents\Development of  Forced Draft Version of a.pptx
+2025-12-07 00:23:03,990 [INFO] Connecting to SMTP smtp.office365.com:587
+2025-12-07 00:23:09,675 [ERROR] Failed to send email: (535, b'5.7.3 Authentication unsuccessful [BM1P287CA0013.INDP287.PROD.OUTLOOK.COM 2025-12-06T18:53:09.615Z 08DE34C9E57382D1]')
+2025-12-07 00:23:09,690 [ERROR] Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 150, in send_email
+    server.login(EMAIL_FROM, EMAIL_PASSWORD)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.3 Authentication unsuccessful [BM1P287CA0013.INDP287.PROD.OUTLOOK.COM 2025-12-06T18:53:09.615Z 08DE34C9E57382D1]')
+
+2025-12-07 00:23:09,691 [ERROR] Error in job_send_report: (535, b'5.7.3 Authentication unsuccessful [BM1P287CA0013.INDP287.PROD.OUTLOOK.COM 2025-12-06T18:53:09.615Z 08DE34C9E57382D1]')
+Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 195, in job_send_report
+    send_email(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 150, in send_email
+    server.login(EMAIL_FROM, EMAIL_PASSWORD)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.3 Authentication unsuccessful [BM1P287CA0013.INDP287.PROD.OUTLOOK.COM 2025-12-06T18:53:09.615Z 08DE34C9E57382D1]')
+2025-12-07 00:28:51,749 [INFO] Scheduler stopped by user.
+2025-12-07 00:29:02,303 [INFO] Scheduler configured: weekly on SUNDAY at 00:48
+2025-12-07 00:58:57,029 [INFO] Attached: C:\Users\anand\OneDrive\Documents\Development of  Forced Draft Version of a.pptx
+2025-12-07 00:58:57,030 [INFO] Connecting to SMTP smtp.gmail.com:587
+2025-12-07 00:59:00,802 [ERROR] Failed to send email: (534, b'5.7.9 Application-specific password required. For more information, go to\n5.7.9  https://support.google.com/mail/?p=InvalidSecondFactor d2e1a72fcca58-7e2adc5bf17sm8621774b3a.38 - gsmtp')
+2025-12-07 00:59:00,816 [ERROR] Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 150, in send_email
+    server.login(EMAIL_FROM, EMAIL_PASSWORD)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (534, b'5.7.9 Application-specific password required. For more information, go to\n5.7.9  https://support.google.com/mail/?p=InvalidSecondFactor d2e1a72fcca58-7e2adc5bf17sm8621774b3a.38 - gsmtp')
+
+2025-12-07 00:59:00,817 [ERROR] Error in job_send_report: (534, b'5.7.9 Application-specific password required. For more information, go to\n5.7.9  https://support.google.com/mail/?p=InvalidSecondFactor d2e1a72fcca58-7e2adc5bf17sm8621774b3a.38 - gsmtp')
+Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 195, in job_send_report
+    send_email(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 150, in send_email
+    server.login(EMAIL_FROM, EMAIL_PASSWORD)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (534, b'5.7.9 Application-specific password required. For more information, go to\n5.7.9  https://support.google.com/mail/?p=InvalidSecondFactor d2e1a72fcca58-7e2adc5bf17sm8621774b3a.38 - gsmtp')
+2025-12-07 01:11:15,010 [INFO] Scheduler stopped by user.
+2025-12-07 01:11:16,396 [INFO] Scheduler configured: weekly on SUNDAY at 01:12
+2025-12-07 01:11:39,081 [INFO] Scheduler stopped by user.
+2025-12-07 01:11:41,175 [INFO] Scheduler configured: weekly on SUNDAY at 01:12
+2025-12-07 01:11:54,979 [INFO] Scheduler stopped by user.
+2025-12-07 01:11:56,680 [INFO] Scheduler configured: weekly on SUNDAY at 01:12
+2025-12-07 01:12:07,988 [INFO] Scheduler stopped by user.
+2025-12-07 01:12:21,091 [INFO] Scheduler configured: weekly on SUNDAY at 01:13
+2025-12-07 01:13:21,107 [INFO] Attached: C:\Users\anand\OneDrive\Documents\Development of  Forced Draft Version of a.pptx
+2025-12-07 01:13:21,109 [INFO] Connecting to SMTP smtp.gmail.com:587
+2025-12-07 01:13:24,429 [ERROR] Failed to send email: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-bf817c3e6c3sm7164341a12.17 - gsmtp')
+2025-12-07 01:13:24,442 [ERROR] Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 150, in send_email
+    server.login(EMAIL_FROM, EMAIL_PASSWORD)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-bf817c3e6c3sm7164341a12.17 - gsmtp')
+
+2025-12-07 01:13:24,443 [ERROR] Error in job_send_report: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-bf817c3e6c3sm7164341a12.17 - gsmtp')
+Traceback (most recent call last):
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 195, in job_send_report
+    send_email(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\anand\OneDrive\Desktop\EmailSender\weekly_report.py", line 150, in send_email
+    server.login(EMAIL_FROM, EMAIL_PASSWORD)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-bf817c3e6c3sm7164341a12.17 - gsmtp')
+2025-12-07 01:14:52,205 [INFO] Scheduler stopped by user.
+2025-12-07 01:14:54,012 [INFO] Scheduler configured: weekly on SUNDAY at 01:13
+2025-12-07 01:15:01,982 [INFO] Scheduler stopped by user.
+2025-12-07 01:15:03,255 [INFO] Scheduler configured: weekly on SUNDAY at 01:14
+2025-12-07 01:16:05,714 [INFO] Scheduler stopped by user.
+2025-12-07 01:16:07,856 [INFO] Scheduler configured: weekly on SUNDAY at 01:17
+2025-12-07 01:17:07,878 [INFO] Attached: C:\Users\anand\OneDrive\Documents\Development of  Forced Draft Version of a.pptx
+2025-12-07 01:17:07,880 [INFO] Connecting to SMTP smtp.gmail.com:587
+2025-12-07 01:17:13,293 [INFO] Email sent to: ['anandnachiketa051@gmail.com']
+2025-12-07 01:18:35,708 [INFO] Scheduler stopped by user.
+2025-12-07 01:18:43,970 [INFO] Scheduler configured: weekly on SUNDAY at 01:19
+2025-12-07 01:19:13,986 [INFO] Attached: C:\Users\anand\OneDrive\Documents\Development of  Forced Draft Version of a.pptx
+2025-12-07 01:19:13,987 [INFO] Connecting to SMTP smtp.gmail.com:587
+2025-12-07 01:19:19,040 [INFO] Email sent to: ['anandnachiketa051@gmail.com', 'snehasrivastava980@gmail.com']
+2025-12-07 01:20:22,390 [INFO] Scheduler stopped by user.
+2025-12-07 01:20:23,665 [INFO] Scheduler configured: weekly on SUNDAY at 01:21
+2025-12-07 01:21:23,683 [INFO] Attached: C:\Users\anand\OneDrive\Documents\Development of  Forced Draft Version of a.pptx
+2025-12-07 01:21:23,685 [INFO] Connecting to SMTP smtp.gmail.com:587
+2025-12-07 01:21:28,782 [INFO] Email sent to: ['anandnachiketa051@gmail.com', 'seha.srivas23@gmail.com']
+2025-12-08 01:03:24,126 [INFO] Scheduler stopped by user.
